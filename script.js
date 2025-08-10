@@ -6,6 +6,7 @@ const fileInput = document.getElementById('file-input');
 const fileLabel = document.getElementById('file-label');
 const fileInfo = document.getElementById('file-info');
 const fileNameSpan = document.getElementById('file-name');
+const fileTypeInfoSpan = document.getElementById('file-type-info');
 const outputFormatSelect = document.getElementById('output-format');
 const convertBtn = document.getElementById('convert-btn');
 const progressArea = document.getElementById('progress-area');
@@ -80,6 +81,14 @@ function handleFileSelect(file) {
     inputFile = file;
     fileNameSpan.textContent = file.name;
     const fileType = getFileType(file.type);
+
+    if (fileType !== 'unknown') {
+        fileTypeInfoSpan.textContent = fileType.charAt(0).toUpperCase() + fileType.slice(1);
+        fileTypeInfoSpan.style.display = 'inline-block';
+    } else {
+        fileTypeInfoSpan.textContent = 'Unknown Type';
+        fileTypeInfoSpan.style.display = 'inline-block';
+    }
 
     populateOutputFormats(fileType, file.name.split('.').pop());
 
@@ -158,6 +167,7 @@ function resetUI() {
     dropZone.classList.remove('dragover');
     convertBtn.disabled = false;
     progressBar.classList.remove('hidden');
+    fileTypeInfoSpan.style.display = 'none';
 }
 
 // --- Conversion Logic ---
@@ -263,4 +273,3 @@ function getMimeTypeFromExtension(ext) {
     };
     return mimeMap[ext] || 'application/octet-stream';
 }
-
